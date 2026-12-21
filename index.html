@@ -815,8 +815,6 @@
   <script src="./js/sound.js"></script>
   <script>
     const CANONICAL_URL = "https://paiboon-creater.github.io/burmese-ethnic-match/";
-    const GROUP_NAME = "ฝึกภาษาพม่า–ไทย ใช้พูดจริงทุกวัน";
-    const GROUP_URL = "https://www.facebook.com/share/g/1FkEMaUR8n/";
 
     const ETHNIC_GROUPS = [
       {
@@ -1426,7 +1424,7 @@
           `มาลองทายดูครับว่าจะรู้จักครบทั้ง 8 ชนเผ่าไหม 👇\n` +
           `${shareUrl}`;
       }
-      copyText(text, "📋 ก๊อปคะแนนแล้ว! นำไปวางส่งใน LINE หรือกลุ่มได้เลยครับ");
+      copyText(text, "📋 ก๊อปคะแนนแล้ว! นำไปวางส่งใน LINE ได้เลยครับ");
     }
 
     /* ===================== RENDERERS ===================== */
@@ -1455,7 +1453,7 @@
 
             <div class="btn-row">
               <button type="button" class="action-btn line-btn" onclick="copyScoreForGroup('match')">
-                📋 ก๊อปคะแนนแชร์ใน LINE / กลุ่ม
+                📋 ก๊อปคะแนนแชร์ใน LINE
               </button>
               <button type="button" class="action-btn" onclick="initMatchGame(${state.matchSize})">
                 🔄 เล่นจับคู่อีกรอบ
@@ -1463,11 +1461,6 @@
               <button type="button" class="action-btn sky" onclick="switchMode('quiz')">
                 🎯 ลองโหมดทาย 4 ตัวเลือก
               </button>
-            </div>
-            <div style="margin-top:12px;">
-              <a href="${GROUP_URL}" target="_blank" rel="noopener" class="pill-btn pink">
-                👥 กลุ่ม "${GROUP_NAME}"
-              </a>
             </div>
           </div>
         `;
@@ -1603,7 +1596,7 @@
             <div class="result-bar">${bar}</div>
             <div class="btn-row">
               <button type="button" class="action-btn line-btn" onclick="copyScoreForGroup('quiz')">
-                📋 ก๊อปคะแนนแชร์ใน LINE / กลุ่ม
+                📋 ก๊อปคะแนนแชร์ใน LINE
               </button>
               <button type="button" class="action-btn" onclick="initQuizGame()">
                 🔄 เล่นทายใหม่อีกรอบ
@@ -1611,11 +1604,6 @@
               <button type="button" class="action-btn sky" onclick="switchMode('match')">
                 🧩 กลับไปโหมดจับคู่
               </button>
-            </div>
-            <div style="margin-top:12px;">
-              <a href="${GROUP_URL}" target="_blank" rel="noopener" class="pill-btn pink">
-                👥 กลุ่ม "${GROUP_NAME}"
-              </a>
             </div>
           </div>
         `;

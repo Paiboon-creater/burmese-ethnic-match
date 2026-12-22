@@ -335,6 +335,29 @@
       display: block;
       border-radius: 10px;
       pointer-events: none;
+      transform-origin: center bottom;
+      will-change: transform;
+      animation: charIdle 2.9s ease-in-out infinite;
+    }
+
+    .photo-card:nth-child(2n) img { animation-delay: -0.75s; animation-duration: 3.2s; }
+    .photo-card:nth-child(3n) img { animation-delay: -1.5s; animation-duration: 2.7s; }
+    .photo-card:nth-child(4n) img { animation-delay: -2.1s; animation-duration: 3.4s; }
+
+    .photo-card:hover:not(.matched):not(.selected) img {
+      animation: charWave 0.75s ease-in-out infinite;
+    }
+
+    .photo-card.selected img {
+      animation: charExcited 0.72s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+    }
+
+    .photo-card.matched img {
+      animation: charCelebrate 0.85s cubic-bezier(0.22, 1.25, 0.36, 1) 1, charHappyIdle 2.6s ease-in-out 0.85s infinite;
+    }
+
+    .photo-card.wrong img {
+      animation: charDizzy 0.45s ease-in-out;
     }
 
     .photo-card.compact img {
@@ -469,6 +492,17 @@
       height: clamp(165px, 28vh, 235px);
       object-fit: contain;
       display: block;
+      transform-origin: center bottom;
+      will-change: transform;
+      animation: charIdle 2.7s ease-in-out infinite;
+    }
+
+    .quiz-photo-wrap.is-correct img {
+      animation: charCelebrate 0.85s cubic-bezier(0.22, 1.25, 0.36, 1) 1, charHappyIdle 2.2s ease-in-out 0.85s infinite;
+    }
+
+    .quiz-photo-wrap.is-wrong img {
+      animation: charDizzy 0.48s ease-in-out;
     }
 
     .quiz-prompt {
@@ -615,6 +649,15 @@
       max-width: 190px;
       height: 155px;
       object-fit: contain;
+      transform-origin: center bottom;
+      will-change: transform;
+      animation: charIdle 3.1s ease-in-out infinite;
+    }
+
+    .guide-card:nth-child(2n) .guide-img-box img { animation-delay: -0.9s; }
+    .guide-card:nth-child(3n) .guide-img-box img { animation-delay: -1.8s; }
+    .guide-card:hover .guide-img-box img {
+      animation: charExcited 0.78s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
     }
 
     .guide-num {
@@ -755,6 +798,54 @@
       0% { opacity: 0; transform: scale(0.76); }
       70% { opacity: 1; transform: scale(1.04); }
       100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Lively Cartoon Character Animations */
+    @keyframes charIdle {
+      0%, 100% { transform: translateY(0) rotate(0deg) scale(1, 1); }
+      25% { transform: translateY(-4px) rotate(-2.2deg) scale(0.985, 1.025); }
+      50% { transform: translateY(0) rotate(0deg) scale(1.02, 0.985); }
+      75% { transform: translateY(-4px) rotate(2.2deg) scale(0.985, 1.025); }
+    }
+
+    @keyframes charWave {
+      0%, 100% { transform: translateY(-2px) rotate(-4deg) scale(1.03); }
+      50% { transform: translateY(-6px) rotate(4deg) scale(1.06); }
+    }
+
+    @keyframes charExcited {
+      0%, 100% { transform: translateY(0) scale(1.05, 0.94) rotate(0deg); }
+      35% { transform: translateY(-10px) scale(0.96, 1.07) rotate(-4deg); }
+      65% { transform: translateY(-7px) scale(0.98, 1.05) rotate(4deg); }
+    }
+
+    @keyframes charCelebrate {
+      0% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+      20% { transform: translateY(2px) scale(1.12, 0.88) rotate(-3deg); }
+      45% { transform: translateY(-14px) scale(0.94, 1.1) rotate(6deg); }
+      65% { transform: translateY(0) scale(1.08, 0.93) rotate(-4deg); }
+      82% { transform: translateY(-7px) scale(0.98, 1.04) rotate(3deg); }
+      100% { transform: translateY(0) scale(1, 1) rotate(0deg); }
+    }
+
+    @keyframes charHappyIdle {
+      0%, 100% { transform: translateY(0) rotate(-1.5deg) scale(1); }
+      50% { transform: translateY(-3px) rotate(1.5deg) scale(1.02); }
+    }
+
+    @keyframes charDizzy {
+      0%, 100% { transform: translateX(0) rotate(0deg) scale(1); }
+      20% { transform: translateX(-6px) rotate(-8deg) scale(1.04, 0.94); }
+      45% { transform: translateX(6px) rotate(8deg) scale(0.96, 1.04); }
+      70% { transform: translateX(-4px) rotate(-5deg) scale(1.02, 0.97); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .photo-card img,
+      .quiz-photo-wrap img,
+      .guide-img-box img {
+        animation: none !important;
+      }
     }
 
     @media (max-width: 560px) {
@@ -1625,7 +1716,7 @@
         </div>
 
         <div class="quiz-stage">
-          <div class="quiz-photo-wrap">
+          <div class="quiz-photo-wrap ${state.quizAnswered ? (state.quizPickedId === target.id ? "is-correct" : "is-wrong") : ""}">
             <img src="${target.img}" alt="ทายภาพชนเผ่าพม่า" />
             <div class="quiz-prompt">ภาพนี้คือชุดประจำชาติของชนเผ่าไหน? <span class="mm">(ဘယ်တိုင်းရင်းသားလဲ)</span></div>
           </div>
